@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mishal Rafeek C M | Cyber Security Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Smooth Scrolling & Padding for Fixed Header */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; 
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a; 
+            color: #e2e8f0;
+            overflow-x: hidden; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        /* Particles Background */
+        #particles-js {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            top: 0;
+            left: 0;
+            z-index: 0; 
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            box-sizing: border-box;
+            pointer-events: auto;
+        }
+
+        .logo { font-size: 22px; font-weight: bold; color: #f8fafc; text-decoration: none; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: #10b981; }
+        nav ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+        nav a { text-decoration: none; color: #cbd5e1; font-size: 16px; font-weight: 500; transition: color 0.3s, text-shadow 0.3s; }
+        nav a:hover { color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+
+        /* Main Body Wrapper */
+        main { flex: 1; display: flex; flex-direction: column; pointer-events: none; }
+
+        /* Sections */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        /* Enable clicks for foreground items */
+        .hero-wrapper, .scroll-indicator, .wheel-wrapper, .cert-header, footer { pointer-events: auto; }
+
+        /* =========================================
+           NEW: SEPARATED BOXES FOR HERO SECTION
+           ========================================= */
+        .hero-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Space between the two boxes */
+            max-width: 850px;
+            width: 100%;
+            margin-top: 40px;
+            align-items: center;
+        }
+
+        /* Box 1: Name and Role */
+        .name-card {
+            background: rgba(15, 23, 42, 0.85); /* Slightly darker for contrast */
+            backdrop-filter: blur(10px);
+            padding: 35px 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            border-top: 5px solid #10b981; /* Green accent on top */
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            box-sizing: border-box;
+        }
+
+        /* Box 2: About, Skills, and Links */
+        .info-card {
+            background: rgba(30, 41, 59, 0.65);
+            backdrop-filter: blur(8px);
+            padding: 45px 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+        }
+
+        .hero-name { 
+            font-size: 3.5rem; 
+            margin: 0 0 10px 0; 
+            color: #f8fafc; 
+            letter-spacing: 2px; 
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.3); 
+        }
+        
+        .hero-role { 
+            color: #10b981; 
+            margin: 0; /* Removed bottom margin since it's the last item in Box 1 */
+            font-weight: 400; 
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+        }
+        
+        p.about { 
+            font-size: 1.1rem; 
+            line-height: 1.8; 
+            margin-top: 0;
+            margin-bottom: 35px; 
+            color: #cbd5e1; 
+            text-align: justify; 
+            padding: 0 10px;
+        }
+        
+        .skills { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 35px; }
+        .skill-tag { background-color: rgba(16, 185, 129, 0.1); padding: 8px 16px; border-radius: 25px; font-size: 15px; color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); font-weight: 500; }
+        
+        .links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .links a { text-decoration: none; color: #fff; padding: 12px 25px; border-radius: 6px; font-weight: bold; display: flex; align-items: center; gap: 10px; transition: all 0.3s ease; font-size: 16px; }
+        .thm-btn { background-color: #0f172a; border: 1px solid #10b981; color: #10b981 !important; }
+        .thm-btn:hover { background-color: #10b981; color: #0f172a !important; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); }
+        .linkedin-btn { background-color: #0284c7; }
+        .linkedin-btn:hover { background-color: #0369a1; box-shadow: 0 0 15px rgba(2, 132, 199, 0.5); }
+        
+        /* Scroll Down Arrow */
+        .scroll-indicator { margin-top: 40px; font-size: 35px; color: #10b981; text-decoration: none; animation: bounce 2s infinite; opacity: 0.7; transition: opacity 0.3s; }
+        .scroll-indicator:hover { opacity: 1; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-20px); } 60% { transform: translateY(-10px); } }
+
+        /* PROJECTOR WHEEL */
+        .cert-header { color: #f8fafc; margin-bottom: 80px; font-size: 28px; text-transform: uppercase; letter-spacing: 2px; text-align: center; }
+        .wheel-wrapper { position: relative; width: 350px; height: 350px; margin: 0 auto; display: flex; justify-content: center; align-items: center; }
+        .wheel-outer { position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 2px dashed rgba(16, 185, 129, 0.4); animation: rotate-slow 20s linear infinite; box-shadow: 0 0 20px rgba(16, 185, 129, 0.05); }
+        .wheel-inner { position: absolute; width: 80%; height: 80%; border-radius: 50%; border: 2px dotted rgba(56, 189, 248, 0.3); animation: rotate-slow-reverse 15s linear infinite; }
+        .wheel-main { width: 100%; height: 100%; border-radius: 50%; position: absolute; transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 10; }
+        
+        .wheel-node { position: absolute; width: 60px; height: 60px; background: #1e293b; border: 2px solid #10b981; border-radius: 50%; color: #10b981; display: flex; justify-content: center; align-items: center; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); font-size: 22px; z-index: 15; }
+        .wheel-node:hover { background: #10b981; color: #0f172a; box-shadow: 0 0 30px #10b981, 0 0 10px #10b981 inset; transform: scale(1.15) !important; }
+        
+        .node-label { position: absolute; bottom: -30px; white-space: nowrap; font-size: 14px; background: rgba(16, 185, 129, 0.9); color: #0f172a; padding: 3px 10px; border-radius: 4px; font-weight: bold; opacity: 0; transition: opacity 0.3s, transform 0.3s; transform: translateY(10px); pointer-events: none; z-index: 20; }
+        .wheel-node:hover .node-label { opacity: 1; transform: translateY(0); }
+
+        .node-1 { top: 0; left: 50%; transform: translate(-50%, -50%); }
+        .node-2 { top: 75%; left: 93%; transform: translate(-50%, -50%); }
+        .node-3 { top: 75%; left: 7%; transform: translate(-50%, -50%); }
+
+        @keyframes rotate-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes rotate-slow-reverse { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+        /* Projector Modal Window */
+        .projector-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 200; background: rgba(15, 23, 42, 0.95); border: 1px solid #10b981; padding: 25px; border-radius: 10px; box-shadow: 0 0 50px rgba(16, 185, 129, 0.5); flex-direction: column; align-items: center; animation: hologram 0.4s ease-out forwards; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.8); z-index: 150; pointer-events: auto; }
+        @keyframes hologram { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8) translateY(20px); filter: blur(5px); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1) translateY(0); filter: blur(0); } }
+        .projector-modal img { max-width: 90vw; max-height: 70vh; border-radius: 5px; border: 1px solid #334155; object-fit: contain; }
+        .close-btn { margin-top: 20px; padding: 8px 25px; background: transparent; color: #ef4444; border: 1px solid #ef4444; border-radius: 5px; cursor: pointer; font-weight: bold; transition: all 0.3s; font-size: 16px; }
+        .close-btn:hover { background: #ef4444; color: white; }
+
+        /* FOOTER */
+        footer { text-align: center; padding: 20px; background: rgba(15, 23, 42, 0.9); border-top: 1px solid rgba(255, 255, 255, 0.05); color: #64748b; font-size: 14px; position: relative; z-index: 10; }
+        footer i { color: #10b981; }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            header { padding: 0 20px; }
+            nav ul { gap: 15px; }
+            .logo span { display: none; }
+            .name-card { padding: 25px 20px; }
+            .info-card { padding: 30px 20px; }
+            .hero-name { font-size: 2.2rem; letter-spacing: 1px; }
+            .hero-role { font-size: 1.1rem; }
+            p.about { padding: 0; font-size: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeCert()"></div>
+
+    <div class="projector-modal" id="projectorModal">
+        <h3 style="margin-top: 0; letter-spacing: 2px; color: #10b981;">>_ CERTIFICATE_DATA</h3>
+        <img id="certImage" src="" alt="Certificate Loading...">
+        <button class="close-btn" onclick="closeCert()">Close Projector</button>
+    </div>
+
+    <header>
+        <a href="#home" class="logo">
+            <i class="fa-solid fa-terminal"></i> <span>Mishal_Sec</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#cert-section">Certifications</a></li>
+                <li><a href="mailto:mishalrafeek0@gmail.com">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="section" id="home">
+            
+            <div class="hero-wrapper">
+                <div class="name-card">
+                    <h1 class="hero-name">Mishal Rafeek C M</h1>
+                    <h3 class="hero-role">Aspiring SOC Analyst & Cyber Security Enthusiast</h3>
+                </div>
+
+                <div class="info-card">
+                    <p class="about">
+                        I am a dedicated cybersecurity professional with a strong focus on network defense, threat hunting, and incident response. Coming from a BCA background with foundational experience in MERN stack development, I leverage my understanding of web application architecture to better identify and mitigate security vulnerabilities. I actively build my practical skills through continuous learning and hands-on lab environments.
+                    </p>
+
+                    <div class="skills">
+                        <span class="skill-tag">TryHackMe</span>
+                        <span class="skill-tag">Network Security</span>
+                        <span class="skill-tag">Nmap</span>
+                        <span class="skill-tag">Burp Suite</span>
+                        <span class="skill-tag">Metasploit</span>
+                        <span class="skill-tag">Linux (Kali/Parrot)</span>
+                    </div>
+
+                    <div class="links">
+                        <a href="https://tryhackme.com/p/shaacyber" target="_blank" class="thm-btn">
+                            <i class="fa-solid fa-shield-halved"></i> TryHackMe Profile
+                        </a>
+                        <a href="https://www.linkedin.com/in/mishal-rafeek-cm" target="_blank" class="linkedin-btn">
+                            <i class="fa-brands fa-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#cert-section" class="scroll-indicator">
+                <i class="fa-solid fa-chevron-down"></i>
+            </a>
+        </div>
+
+        <div class="section" id="cert-section">
+            <h2 class="cert-header">Certified Achievements</h2>
+            
+            <div class="wheel-wrapper">
+                <div class="wheel-outer"></div>
+                <div class="wheel-inner"></div>
+
+                <div class="wheel-main" id="certWheel">
+                    <div class="wheel-node node-1" onclick="showCert('https://via.placeholder.com/800x600/0f172a/10b981?text=Diploma+Certificate', 0)" title="View Diploma">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span class="node-label">Polytechnic Diploma</span>
+                    </div>
+                    
+                    <div class="wheel-node node-2" onclick="showCert('https://via.placeholder.com/800x600/0f172a/10b981?text=CEH/CSA+Certificate', -120)" title="View CSA">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span class="node-label">Cyber Security Analyst</span>
+                    </div>
+                    
+                    <div class="wheel-node node-3" onclick="showCert('https://via.placeholder.com/800x600/0f172a/10b981?text=Internship+Certificate', -240)" title="View Internship">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span class="node-label">Vectorux Internship</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mishal Rafeek C M. Built with <i class="fa-solid fa-bolt"></i> for Cyber Defense.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS("particles-js", {
+            "particles": { "number": { "value": 70, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#10b981" }, "shape": { "type": "circle" }, "opacity": { "value": 0.5, "random": false }, "size": { "value": 3, "random": true }, "line_linked": { "enable": true, "distance": 150, "color": "#10b981", "opacity": 0.4, "width": 1 }, "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false } },
+            "interactivity": { "detect_on": "canvas", "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" }, "resize": true }, "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 1 } }, "push": { "particles_nb": 4 } } },
+            "retina_detect": true
+        });
+
+        function showCert(imgSrc, angle) {
+            const wheel = document.getElementById('certWheel');
+            wheel.style.transform = `rotate(${angle}deg)`;
+            
+            const nodes = document.querySelectorAll('.wheel-node');
+            nodes.forEach(node => { node.style.transform = `translate(-50%, -50%) rotate(${-angle}deg)`; });
+            
+            const modal = document.getElementById('projectorModal');
+            const overlay = document.getElementById('modalOverlay');
+            const certImg = document.getElementById('certImage');
+            
+            certImg.src = imgSrc;
+            modal.style.display = 'flex';
+            overlay.style.display = 'block';
+        }
+
+        function closeCert() {
+            const modal = document.getElementById('projectorModal');
+            const overlay = document.getElementById('modalOverlay');
+            modal.style.display = 'none';
+            overlay.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
